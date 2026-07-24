@@ -1,0 +1,69 @@
+
+body {
+    background-color: #f4f4f4;
+}
+
+.card {
+    transition: transform 0.3s;
+    height: 100%;
+}
+
+.card:hover {
+    
+    transform: scale(1.03);
+}
+
+.card img {
+
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 20px auto 10px;
+    display: block;
+    border: 4px solid #3bad56;
+}
+
+.house-badge {
+    font-size: 14px;
+    padding: 5px 10px;
+}
+
+.gryffindor {
+    background-color: #740001;
+}
+
+.hufflepuff {
+    background-color: #ecb939;
+    color: black;
+}
+
+.ravenclaw {
+    background-color: #0e1a40;
+}
+
+.slytherin {
+    background-color: #1a472a;
+}
+.mensajeCarga{
+    font-size: 22px;
+    font-weight: bold;
+    color: #740001;
+    margin: 30px 0;
+}
+
+#card-title{
+    font-size: 20px;
+    color: #0e1a40;
+
+}
+
+h1 {
+    font-size: 50px;
+    color: #2d7dd8;
+    text-shadow: 0 0 20px #4076d2;
+}
+
+
+
+
