@@ -1,6 +1,6 @@
-# ⚡ Harry Potter Application — Angular Client Architecture & Guide
+# ⚡ Harry Potter Web App — JavaScript Vanilla Architecture & Guide
 
-Una aplicación web SPA basada en Angular enfocada en explorar el universo de Harry Potter consumiendo APIs públicas, estructurada con una arquitectura moderna, reactiva e interactiva.
+Una aplicación web interactiva desarrollada en **JavaScript puro (ES6+)**, CSS3 y HTML5 orientada a la exploración del universo de Harry Potter consumiendo APIs RESTful públicas.
 
 ---
 
@@ -11,17 +11,16 @@ Una aplicación web SPA basada en Angular enfocada en explorar el universo de Ha
 - [Patrones de Diseño & Principios Aplicados](#-patrones-de-diseño--principios-aplicados)
 - [Estructura del Proyecto](#-estructura-del-proyecto)
 - [Configuración e Instalación](#-configuración-e-instalación)
-- [Scripts Disponibles](#-scripts-disponibles)
-- [Estrategia de Optimización](#-estrategia-de-optimización)
+- [Funcionalidades Principales](#-funcionalidades-principales)
 
 ---
 
 ## 📖 Descripción General
 
-Este módulo representa la interfaz de usuario orientada al catálogo temático de Harry Potter. Permite a los usuarios:
-* **Exploración de Personajes y Casas:** Filtrado dinámico y búsqueda por casas (Gryffindor, Slytherin, Ravenclaw, Hufflepuff) y atributos de personajes.
-* **Detalle Interactivo:** Consulta de hechizos, varitas, patronus e información detallada de cada personaje.
-* **Experiencia de Usuario Fluida:** Interfaz responsiva con respuestas visuales en tiempo real y transiciones animadas.
+Este proyecto representa un catálogo web liviano y rápido que permite a los usuarios:
+* **Exploración de Personajes:** Filtrado dinámico por casas (Gryffindor, Slytherin, Ravenclaw, Hufflepuff) y búsqueda interactiva por nombre.
+* **Consumo Asíncrono de APIs:** Obtención en tiempo real de datos de personajes, hechizos y detalles del lore.
+* **Manipulación Directa del DOM:** Renderizado dinámico de tarjetas y elementos visuales sin sobrecarga de frameworks.
 
 ---
 
@@ -29,34 +28,33 @@ Este módulo representa la interfaz de usuario orientada al catálogo temático 
 
 | Categoría | Tecnología | Descripción |
 | :--- | :--- | :--- |
-| **Framework Client** | **Angular / Web Stack** | SPA basada en TypeScript para aplicaciones escalables. |
-| **Lenguaje** | **TypeScript** | Superset de JavaScript con tipado estático y compilación segura. |
-| **Flujos Asíncronos** | **RxJS** | Programación reactiva para el control de eventos HTTP, filtros y estado visual. |
-| **Diseño & Estilos** | **SCSS / CSS3** | Estilos modulares estructurados y diseño responsivo adaptativo. |
-| **Integración HTTP** | **HttpClient API** | Consumo optimizado y reactivo de endpoints REST (HP-API). |
+| **Lenguaje Base** | **JavaScript (ES6+)** | Funciones asíncronas (`async/await`), Fetch API, módulos ES6 y manipulación de arreglos. |
+| **Estructura** | **HTML5** | Marcado semántico y accesible. |
+| **Estilos & UI** | **CSS3 / Flexbox / Grid** | Diseño limpio, responsivo y dinámico sin dependencias externas. |
+| **API Externa** | **HP-API / REST** | Fuente de datos pública para la obtención de personajes y hechizos. |
 
 ---
 
 ## 📐 Arquitectura de Software
 
-La aplicación está diseñada bajo el esquema de **Arquitectura Modular Orientada a Componentes**:
+La aplicación sigue una **Estructura Modular Basada en Componentes de JS / Servicios**:
 
 ```
                   ┌──────────────────────────────────────────┐
-                  │          Presentation Layer             │
-                  │   (Characters, Houses, Spells, Search)  │
+                  │              UI & View (HTML/CSS)        │
+                  │   (Renderizado de Tarjetas, Modales)     │
                   └────────────────────┬─────────────────────┘
                                        │
                                        ▼
                   ┌──────────────────────────────────────────┐
-                  │            Data & Services               │
-                  │   (HarryPotter Service, State Management)│
+                  │            DOM Controller (JS)           │
+                  │   (Event Listeners, Manipulación DOM)    │
                   └────────────────────┬─────────────────────┘
                                        │
                                        ▼
                   ┌──────────────────────────────────────────┐
-                  │          Core Infrastructure             │
-                  │     (Interceptors, Shared UI, Pipes)    │
+                  │            API Service (Fetch API)       │
+                  │   (Peticiones HTTP, Transformación DTO)  │
                   └──────────────────────────────────────────┘
 ```
 
@@ -64,30 +62,27 @@ La aplicación está diseñada bajo el esquema de **Arquitectura Modular Orienta
 
 ## 🧩 Patrones de Diseño & Principios Aplicados
 
-1. **Separación de Responsabilidades (SoC):** Desacoplamiento estricto entre las plantillas de vista (`HTML`), la lógica visual (`TypeScript`) y el consumo de datos (`Services`).
-2. **Arquitectura Smart & Presentational Components:**
-   * **Container Components:** Manejan la lógica de negocio y consumo de la API REST.
-   * **UI Components:** Componentes reutilizables dedicados a la renderización visual.
-3. **Programación Reactiva Asíncrona:** Uso de observables RxJS con tuberías de operadores (`map`, `filter`, `catchError`) y el pipe `async` para evitar pérdidas de memoria.
+1. **Modularidad (ES6 Modules):** Separación de la lógica de peticiones `fetch()`, el renderizado visual y la gestión de eventos en archivos `.js` independientes.
+2. **Asincronía Limpia (`async/await`):** Control estructurado de promesas para el manejo de estados de carga (*loading*) y captura de errores HTTP (`try/catch`).
+3. **Delegación de Eventos (Event Delegation):** Optimización del manejo de eventos en el DOM al agregar listeners centralizados a contenedores padre.
+4. **Manipulación Eficiente del DOM:** Uso de `document.createElement`, `template literals` y fragmentos para minimizar el reflow y repainting del navegador.
 
 ---
 
 ## 📂 Estructura del Proyecto
 
 ```bash
-src/
-├── app/
-│   ├── core/                  # Singleton Services, HTTP Interceptors, Modelos/Interfaces
-│   ├── modules/
-│   │   ├── characters/        # Módulo de exploración y detalle de personajes
-│   │   ├── houses/            # Módulo de información por casas de Hogwarts
-│   │   └── spells/            # Módulo de catálogo de hechizos
-│   │
-│   ├── shared/                # Componentes reutilizables (Tarjetas, Buscador, Navbars)
-│   └── app.routes.ts          # Configuración de enrutamiento y Lazy Loading
-│
-├── assets/                    # Recursos multimedia, logos e íconos temáticos
-└── styles.scss                # Estilos base, temas y variables de SCSS
+Harry-Potter/
+├── index.html                 # Punto de entrada de la aplicación
+├── css/
+│   ├── styles.css             # Estilos globales y variables
+│   └── responsive.css         # Reglas de diseño responsivo
+├── js/
+│   ├── api.js                 # Servicio de peticiones HTTP (Fetch API)
+│   ├── dom.js                 # Funciones para crear y manipular elementos del DOM
+│   ├── main.js                # Control de eventos e inicialización del flujo
+│   └── utils.js               # Funciones auxiliares y formateadores
+└── assets/                    # Imágenes, íconos y fondos temáticos
 ```
 
 ---
@@ -95,9 +90,7 @@ src/
 ## ⚡ Configuración e Instalación
 
 ### Requisitos Previos
-* **Node.js**: `>= 18.x.x`
-* **npm**: `>= 9.x.x`
-* **Angular CLI**: `>= 16.x.x`
+No requiere un entorno Node.js o compilación previa. Solo necesitas un navegador web moderno.
 
 ### Pasos para Ejecutar
 
@@ -107,35 +100,17 @@ src/
    cd Harry-Potter
    ```
 
-2. **Instalar dependencias:**
-   ```bash
-   npm install
-   ```
-
-3. **Ejecutar el entorno de desarrollo:**
-   ```bash
-   npm start
-   ```
-   Accede localmente a través de `http://localhost:4200/`.
+2. **Ejecutar la aplicación:**
+   * Abre directamente el archivo `index.html` en tu navegador de preferencia.
+   * O utilízalo mediante una extensión de servidor local como **Live Server** en VS Code para soportar módulos ES6 nativos:
+     ```bash
+     npx live-server
+     ```
 
 ---
 
-## 🛠 Scripts Disponibles
+## ✨ Funcionalidades Principales
 
-```bash
-# Servidor de desarrollo
-npm start
-
-# Compilación para producción
-npm run build
-
-# Pruebas unitarias
-npm test
-```
-
----
-
-## 📦 Estrategia de Optimización
-
-* **Lazy Loading:** Carga diferida de módulos para acelerar el tiempo de carga inicial (*First Contentful Paint*).
-* **Control de Memoria:** Manejo automático de suscripciones mediante `async pipe` y operadores de ciclo de vida.
+* **Buscador en tiempo real:** Evento `input` para filtrar la lista de personajes conforme se escribe.
+* **Filtros por Casa:** Botones dinámicos que ejecutan consultas filtradas.
+* **Manejo de Respuestas Nulas:** Manejo preventivo para imágenes faltantes o información incompleta en la API.
